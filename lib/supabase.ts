@@ -7,4 +7,6 @@ if (!supabaseUrl || !supabaseAnonKey) {
   throw new Error('Supabase environment variables are not configured.');
 }
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+/** Supabase is optional so the portfolio can be built and hosted before setup. */
+export const supabase =
+  supabaseUrl && supabaseAnonKey ? createClient(supabaseUrl, supabaseAnonKey) : null;

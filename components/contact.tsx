@@ -59,6 +59,12 @@ export default function Contact() {
     setStatus('sending');
     setErrorMsg('');
 
+    if (!supabase) {
+      setStatus('error');
+      setErrorMsg('Online messages are not available yet. Please email directly.');
+      return;
+    }
+
     const { error } = await supabase.from('contact_messages').insert({
       name,
       email,
