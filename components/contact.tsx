@@ -3,7 +3,6 @@
 import { useState, type FormEvent } from 'react';
 import { Instagram, Youtube, Mail, MessageCircle, Loader2, Check, AlertCircle } from 'lucide-react';
 import { artist } from '@/lib/content';
-import { supabase } from '@/lib/supabase';
 import { MaskedLine, Reveal } from '@/components/reveal';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -56,31 +55,9 @@ export default function Contact() {
       return;
     }
 
-    setStatus('sending');
-    setErrorMsg('');
-
-    if (!supabase) {
-      setStatus('error');
-      setErrorMsg('Online messages are not available yet. Please email directly.');
-      return;
-    }
-
-    const { error } = await supabase.from('contact_messages').insert({
-      name,
-      email,
-      enquiry_type: enquiry,
-      message,
-    });
-
-    if (error) {
-      setStatus('error');
-      setErrorMsg('Something went wrong sending the message. Please try again or email directly.');
-      return;
-    }
-
-    setStatus('success');
-    form.reset();
-    setEnquiry('');
+    const subject = encodeURIComponent(`${enquiry} enquiry from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+    window.location.href = `mailto:${artist.email}?subject=${subject}&body=${body}`;
   }
 
   return (
